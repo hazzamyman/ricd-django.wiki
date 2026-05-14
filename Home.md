@@ -39,7 +39,7 @@ The RICD system manages the full lifecycle of government-funded housing and infr
 - **Audit logging** for full financial traceability and compliance
 
 **Tech stack:** Django + PostgreSQL
-**Document storage:** External URLs only (Google Drive / future OpenDocs). No binary storage in the system.
+**Document storage:** External URLs only (Windows Shared Drive / Sharepoint / future OpenDocs). No binary storage in the system.
 
 ---
 
@@ -48,7 +48,7 @@ The RICD system manages the full lifecycle of government-funded housing and infr
 1. **Full financial traceability** — Every monetary flow must be traceable end-to-end:
    `FundingAgreement → FundingSchedule / FundingNotice → Allocation → Payment`
 
-2. **No document storage** — Only `document_uri` URL fields (Google Drive or OpenDocs links). No blobs, no internal file management.
+2. **No document storage** — Only `document_uri` URL fields (Windows Shared Drive or Sharepoint or OpenDocs links). No blobs, no internal file management.
 
 3. **Structured fields over JSON** — All known variation option types use dedicated columns. `config_json` is reserved exclusively for `option_type = OTHER`.
 
@@ -85,7 +85,7 @@ The RICD system manages the full lifecycle of government-funded housing and infr
 | `council_id` | FK → Council |
 | `execution_date` | date |
 | `status` | enum: `DRAFT`, `ACTIVE`, `CEASED` |
-| `document_uri` | URL (Google Drive / OpenDocs) |
+| `document_uri` | URL (Windows Shared Drive / Sharepoint / OpenDocs) |
 
 ---
 
@@ -732,7 +732,7 @@ Based on the session, the domain model is **complete**. The following Django imp
 - RBAC / permission model (Django groups or django-guardian)
 - Django REST Framework API design
 - Frontend (likely React or similar)
-- Integration with OpenDocs or Google Drive for document_uri generation
+- Integration with OpenDocs or Windows Shared Drive or Sharepoint for document_uri generation
 - Reporting dashboard for financial traceability views
 
 ---
